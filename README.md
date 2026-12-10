@@ -6,13 +6,35 @@ em tempo real, sem necessidade de autenticação.
 
 ## Executar
 
-Requer Node.js 20 ou superior. Na pasta do projeto:
+Requer Node.js 22 ou superior. Na pasta do projeto:
 
 ```powershell
 node server.mjs
 ```
 
 Abra `http://localhost:3000`. Para executar os testes: `node --test`.
+
+## Contêiner
+
+O `Dockerfile` usa Node.js Alpine sem instalar pacotes de terceiros. Ele inicia
+o servidor na porta 3000, escutando em todas as interfaces do contêiner. Fora
+do contêiner, o servidor continua restrito a `127.0.0.1` por padrão.
+
+```powershell
+docker build -t azure-ai-pricing .
+docker run --rm -p 3000:3000 azure-ai-pricing
+```
+
+No Azure Container Apps, configure a porta de destino 3000. O servidor precisa
+de acesso de saída HTTPS a `prices.azure.com`.
+
+### Implantação interna
+
+A aplicação está disponível em
+https://azure-ai-pricing.internal.jollybeach-afe34c0e.westus2.azurecontainerapps.io/
+para aplicativos no ambiente `arena-private-env`. O acesso não é público.
+O template `infra/main.bicep` é somente para a criação inicial: executá-lo
+novamente substituirá a imagem da aplicação pela imagem temporária.
 
 ## GitHub Pages
 

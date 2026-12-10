@@ -69,6 +69,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(process.env.PORT || 3000, '127.0.0.1', () => {
+server.listen(process.env.PORT || 3000, process.env.HOST || '127.0.0.1', () => {
   console.log(`Azure AI Pricing Studio: http://localhost:${server.address().port}`);
 });
