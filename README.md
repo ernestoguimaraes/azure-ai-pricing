@@ -14,6 +14,15 @@ node server.mjs
 
 Abra `http://localhost:3000`. Para executar os testes: `node --test`.
 
+## GitHub Pages
+
+Os caminhos dos arquivos são relativos e funcionam em um subdiretório, como
+`https://ernestoguimaraes.github.io/azure-ai-pricing/`. Porém, o GitHub Pages
+hospeda apenas arquivos estáticos e não executa `server.mjs`. Para consultar
+preços ao vivo nesse endereço é necessária uma API intermediária hospedada
+separadamente e configurada para permitir acesso do site; somente publicar os
+arquivos no Pages não disponibiliza a calculadora completa.
+
 Escolha uma região, pesquise um medidor e adicione-o à estimativa. A quantidade
 mensal é expressa na unidade de cobrança mostrada pela API: por exemplo, para
 2 milhões de tokens em um medidor de `1K`, informe 2.000 unidades.

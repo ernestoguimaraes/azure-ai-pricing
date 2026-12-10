@@ -109,9 +109,16 @@ if (typeof document !== 'undefined') {
     state.loading = true; state.error = ''; state.prices = []; state.fetchedAt = null;
     render();
     try {
-      const response = await fetch(`/api/prices?region=${encodeURIComponent($('#region').value)}`);
+      const response = await fetch(`./api/prices?region=${encodeURIComponent($('#region').value)}`);
+      if (!response.ok && location.hostname.endsWith('.github.io')) {
+        throw new Error('O GitHub Pages não executa o servidor de preços. É necessário configurar uma API intermediária para consultar os valores.');
+      }
+      if (!response.ok) {
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.includes('application/json') ? await response.json() : null;
+        throw new Error(data?.error || `Erro HTTP ${response.status}`);
+      }
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || `Erro HTTP ${response.status}`);
       if (request !== state.request) return;
       const result = preparePrices(data.items);
       state.prices = result.prices; state.excluded = result.excluded; state.fetchedAt = data.fetchedAt;
